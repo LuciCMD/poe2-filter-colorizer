@@ -39,8 +39,10 @@ with **Load Theme File**.
 
 - **Give Top-Tier Uniques Their Own Colour**: NeverSink styles chase uniques exactly like Divine
   Orbs. This retags that one rule so a theme can colour them apart.
-- **Split Transmutation from Alchemy**: they share one rule, so no theme can colour them apart.
-  This splits it so plain Transmutation and Whetstones are quieter. Every part still shows.
+- **Split Transmutation from Alchemy**: older NeverSink filters put plain Transmutation and
+  Whetstones in one rule with Alchemy, so no theme can tell them apart. This splits that rule so
+  they're quieter, never bigger than the filter made them. Every part still shows. Filters for
+  game version 1.0 already give them their own tiers, so there's little left to split.
 
 Turn both off for a pure recolour.
 

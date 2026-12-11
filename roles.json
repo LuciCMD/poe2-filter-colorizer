@@ -93,6 +93,8 @@
   "currency_dvariant": "supply_variant"
  },
  "noColour": [
+  "gear_highlight3",
+  "gear_highlight4",
   "gear_unstyled",
   "utility_highlight3",
   "utility_highlight4",
@@ -152,12 +154,12 @@
   ],
   "currency_e": [
    "Currency E",
-   "Lesser Jeweller's Orb",
+   "Orb of Transmutation",
    "Currency"
   ],
   "supply_mid": [
    "Vendor Supplies",
-   "Orb of Transmutation",
+   "Orb of Augmentation",
    "Currency"
   ],
   "supply_low": [
@@ -182,7 +184,7 @@
   ],
   "fragment_d": [
    "Fragment D",
-   "Timeless Splinter",
+   "Inscribed Ultimatum",
    "Fragments"
   ],
   "fragment_e": [

@@ -67,20 +67,23 @@ PoE 2 currencies come in ranks: **Lesser, base, Greater, Perfect**. They do the 
 a higher minimum modifier tier, and their values differ wildly. NeverSink already tiers them by
 economy value, and a theme shouldn't fight that:
 
-| Example | NeverSink Tier |
+| Example (game version 1.0, league start) | NeverSink Tier |
 |---|---|
 | Perfect Chaos, Exalted and Jeweller's Orb | S (apex) |
-| Greater Chaos, Perfect Augmentation, Perfect Regal | A |
-| Greater Exalted, Perfect Transmutation | B |
-| Greater Jeweller's, Greater Regal | C |
-| Greater Augmentation, Greater Transmutation | D |
-| Orb of Transmutation, Blacksmith's Whetstone | D (vendor filler in practice) |
+| Greater Chaos, Greater Jeweller's, Perfect Regal | A |
+| Greater Exalted, Greater Regal, Perfect Augmentation, Perfect Transmutation | B |
+| Greater Transmutation, Blacksmith's Whetstone | C |
+| Greater Augmentation, Regal Orb, Orb of Alchemy | D |
+| Orb of Transmutation | E |
+
+The tiers follow the economy, so items move between them over a league.
 
 **A Greater or Perfect orb is never styled as junk.** With **Split Transmutation from Alchemy** on,
-the themer moves only plain `Orb of Transmutation` and `Blacksmith's Whetstone` to the quiet
-`supply_mid` step, moves the Greater and Perfect Transmutation and Augmentation orbs one notch down
-into `supply_variant`, and leaves everything else in tier D loud. Anything it doesn't recognise stays
-loud, so a future change to tier D fails safe.
+the themer looks at tier D only. Plain `Orb of Transmutation` and `Blacksmith's Whetstone`, when a
+filter puts them there (older ones did), move to the quiet `supply_mid` step. The Greater and Perfect
+Transmutation and Augmentation orbs move one notch down into `supply_variant`, never smaller than
+tier E. Everything else in tier D keeps the filter's own size and icon. Anything it doesn't recognise
+stays loud, so a future change to tier D fails safe.
 
 ## Adding a Theme to the Tool
 
