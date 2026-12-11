@@ -41,6 +41,14 @@ const TIER_E = lines => ["Show # %H3 $type->currency $tier->e !currency_e", '\tB
  [["\tSetFontSize 44"], ITEMS, TIER_E(["\u0085", "\tSetFontSize 43"])],
  [["\tSetFontSize 44"], ITEMS, TIER_E(["﻿SetFontSize 43", "\u0085SetFontSize 42"])]]
   .forEach((a, n) => { const p = path.join(tmp, `edge-${n}.filter`); fs.writeFileSync(p, TIER_D(...a)); files.push(p); });
+// tier D with a built-in sound instead of a custom one, and with its size after the sound line
+const RAW_D = tail => ["Show # %H5 $type->currency $tier->d !currency_d", '\tClass == "Stackable Currency"',
+  "\tBaseType == " + ITEMS, ...tail, "",
+  "Show # %H3 $type->currency $tier->e !currency_e", '\tBaseType == "Lesser Jeweller\'s Orb"', "\tSetFontSize 40",
+  'CustomAlertSound "3currency.ogg" 300', ""].join("\n");
+[["\tSetFontSize 42", "\tMinimapIcon 2 White Circle", "\tPlayAlertSound 2 300"],
+ ["\tMinimapIcon 2 White Circle", 'CustomAlertSound "2currency.ogg" 300', "\tSetFontSize 42"]]
+  .forEach((t, n) => { const p = path.join(tmp, `edge-raw-${n}.filter`); fs.writeFileSync(p, RAW_D(t)); files.push(p); });
 const OPTS = [{ t0: true, split: true }, { t0: false, split: true }, { t0: true, split: false }, { t0: false, split: false }];
 let failed = 0, runs = 0;
 

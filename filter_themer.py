@@ -45,7 +45,8 @@ def structural(lines, opt, log):
     if opt["split"] and not any("!currency_dlow" in l for l in lines):
         try:
             i=next(n for n,l in enumerate(lines) if l.startswith("Show # %H5 $type->currency $tier->d !currency_d"))
-            end=next(n for n in range(i,len(lines)) if lines[n].startswith("CustomAlertSound"))
+            # the rule ends before the next blank line or header, whatever its sound line is
+            end=next((n-1 for n in range(i+1,len(lines)) if re.match(r"[ \t\r]*$", lines[n]) or HEAD.match(lines[n])), len(lines)-1)
         except StopIteration:
             log("!","currency tier D rule not found - left exactly as it was"); return lines
         blk=lines[i:end+1]

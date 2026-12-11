@@ -252,8 +252,8 @@ function structural(lines, opts, log, done){   // done.split records what the sp
   }
   if(opts.split && !lines.some(l=>l.indexOf("!currency_dlow")>=0)){
     const i=lines.findIndex(l=>l.indexOf("Show # %H5 $type->currency $tier->d !currency_d")===0);
-    let end=-1;
-    if(i>=0) for(let n=i;n<lines.length;n++) if(lines[n].indexOf("CustomAlertSound")===0){end=n;break;}
+    let end=-1;   // the rule ends before the next blank line or header, whatever its sound line is
+    if(i>=0){ end=lines.length-1; for(let n=i+1;n<lines.length;n++) if(/^[ \t\r]*$/.test(lines[n])||HEAD.test(lines[n])){end=n-1;break;} }
     if(i<0||end<0){ log("warn","currency tier D rule not found - left exactly as it was"); return lines; }
     const blk=lines.slice(i,end+1);
     const bi=blk.findIndex(l=>/^\s*BaseType/.test(l));
