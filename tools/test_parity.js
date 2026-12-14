@@ -49,6 +49,10 @@ const RAW_D = tail => ["Show # %H5 $type->currency $tier->d !currency_d", '\tCla
 [["\tSetFontSize 42", "\tMinimapIcon 2 White Circle", "\tPlayAlertSound 2 300"],
  ["\tMinimapIcon 2 White Circle", 'CustomAlertSound "2currency.ogg" 300', "\tSetFontSize 42"]]
   .forEach((t, n) => { const p = path.join(tmp, `edge-raw-${n}.filter`); fs.writeFileSync(p, RAW_D(t)); files.push(p); });
+// a non-ASCII letter after a tier name, which JS and Python word boundaries once read differently
+fs.writeFileSync(path.join(tmp, "edge-tier.filter"), ["Show # %H3 $type->currency $tier->eé !currency_e",
+  '\tBaseType == "Orb of Transmutation"', "\tSetTextColor 1 2 3", ""].join("\n"));
+files.push(path.join(tmp, "edge-tier.filter"));
 const OPTS = [{ t0: true, split: true }, { t0: false, split: true }, { t0: true, split: false }, { t0: false, split: false }];
 let failed = 0, runs = 0;
 
@@ -119,6 +123,47 @@ for (const file of files) {
     runs++;
     const flagged = verify(r.before, after, o, r.split).filter(([, d, okAdd, okRem]) => d.add > okAdd || d.rem > okRem).map(x => x[0]);
     if (want.some(w => !flagged.includes(w))) { failed++; console.log("VERIFY     " + name + ": flagged [" + flagged.join(", ") + "], wanted " + want.join(", ")); }
+  }
+}
+// Transmutation, Augmentation and Wisdom gain a background in active Show rules only, once, in every theme
+{
+  const rule = (head, extra = [], items = '"Orb of Transmutation"') => [head, "\tBaseType == " + items, "\tSetFontSize 42",
+    "\tSetTextColor 220 175 132", ...extra, ""];
+  const text = [...rule("Show # %D4 $type->currency->leveling $tier->magic"),
+    ...rule("Show # %D4 $type->currency->leveling $tier->magic", ["\tSetBackgroundColor 1 2 3"]),
+    ...rule("Hide # %H1 $type->currency $tier->supplieslow !currency_supply4"),
+    ...rule("#Show # %D3 $type->currency->leveling $tier->wisdomstart"),
+    ...rule("Show # %H4 $type->sockets->general $tier->e !currency_e"),   // a rune, never gains one
+    // 0.10 put other items in tier E and the vendor bucket, they keep their own look
+    ...rule("Show # %H3 $type->currency $tier->e !currency_e", [], '"Arcanist\'s Etcher" "Lesser Jeweller\'s Orb"'),
+    ...rule("Show # %H3 $type->currency $tier->dsupply !currency_dlow", [], '"Blacksmith\'s Whetstone"'),
+    ...rule("Show # %H3 $type->currency $tier->e !currency_e")].join("\n");
+  fs.writeFileSync(path.join(tmp, "ground.filter"), text);
+  for (const theme of D.themes) {
+    runs++;
+    const res = convert(text, theme, { t0: false, split: false }), out = res.after;
+    const bg = out.map((l, i) => [l, i]).filter(([l]) => /^\s*#?\s*SetBackgroundColor/.test(l)).map(([, i]) => i);
+    const want = ["\tSetBackgroundColor " + theme.roles.leveling_currency_magic.g, null, "\tSetBackgroundColor " + theme.roles.orb_e.g];
+    const ok = res.added === 2 && bg.length === 3 && out[bg[0]] === want[0] && out[bg[2]] === want[2] &&
+      out[bg[0] - 1].trim().startsWith("SetTextColor") && out[bg[2] - 1].trim().startsWith("SetTextColor");
+    if (!ok) { failed++; console.log("GROUND     " + theme.name + ": added " + res.added + ", lines " + bg.map(i => out[i].trim()).join(" | ")); }
+  }
+  // a theme background that isn't a plain colour is never added, and a theme role set to null falls back
+  // to the class role, with both engines agreeing
+  // (orb_e's rule here has no background line, so only the adding path reads its g)
+  const nulled = r => { r.orb_e = null; };
+  for (const g of [5, "31 58 93\n\tAreaLevel > 999", '31 58 93\n\nHide\n\tBaseType == "Divine Orb"', nulled]) {
+    runs++;
+    const theme = JSON.parse(JSON.stringify(D.themes[0]));
+    if (typeof g === "function") g(theme.roles); else theme.roles.orb_e.g = g;
+    const res = convert(text, theme, { t0: false, split: false });
+    const themePath = path.join(tmp, "bad.json"), out = path.join(tmp, "bad.filter");
+    fs.writeFileSync(themePath, JSON.stringify(theme));
+    let py = null;
+    try { execFileSync(PY, [path.join(ROOT, "filter_themer.py"), path.join(tmp, "ground.filter"), out, "--theme=" + themePath, "--no-t0", "--no-split"], { stdio: "ignore" }); py = fs.readFileSync(out, "utf8"); }
+    catch (e) { py = "CLI FAILED"; }
+    // only the campaign rule's background is added, never orb_e's
+    if (res.added !== 1 || py !== res.text) { failed++; console.log("BAD GROUND " + JSON.stringify(g) + ": added " + res.added + (py === res.text ? "" : ", engines differ")); }
   }
 }
 fs.rmSync(tmp, { recursive: true, force: true });

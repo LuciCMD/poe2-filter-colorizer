@@ -28,6 +28,10 @@ the page with **Load Theme File**, or add it to `themes/` so it ships with the t
 **Colours are `"r g b"`: three numbers, no alpha.** The themer copies the alpha from the original
 line, which is how translucent backgrounds survive. Add a fourth number only to override it on purpose.
 
+**A theme only recolors lines the filter already has**, with one exception: for `orb_e`,
+`orb_supply`, `scroll_low`, `leveling_currency_magic` and `leveling_currency_start` (Transmutation,
+Augmentation and Wisdom), a shown rule with no background line gets one with the theme's `g`.
+
 **`e` and `m` take a colour name only**, from the set the game allows:
 `Red Green Blue Brown White Yellow Cyan Grey Orange Pink Purple`.
 Minimap icon shape and size, and the `Temp` flag on beams, come from the player's own filter and
@@ -110,6 +114,9 @@ stays loud, so a future change to tier D fails safe.
 | `currency_e` | Currency E | `currency_e` |
 | `supply_mid` | Vendor Supplies | `currency_dlow`, `currency_supply2` |
 | `supply_low` | Supplies, Low | `currency_supply4`, `xeno_e` |
+| `orb_e` | Orb, Tier E | none (currency tier E, when it lists Transmutation or Augmentation) |
+| `orb_supply` | Orb, Supplies | none (currency supplymagic or the split's vendor bucket, when it lists Transmutation or Augmentation) |
+| `scroll_low` | Scroll of Wisdom | none (levelling wisdom or currency supplieslow, when it lists Scroll of Wisdom) |
 | `supply_variant` | Utility Variant | `currency_dvariant` |
 
 **Fragments**

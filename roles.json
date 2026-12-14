@@ -92,6 +92,35 @@
   "utility_basicraredecorator": "rare_deco",
   "currency_dvariant": "supply_variant"
  },
+ "pathRole": [
+  [
+   "\\$type->currency \\$tier->e(?![A-Za-z0-9_])",
+   "orb_e",
+   ["Orb of Transmutation", "Orb of Augmentation"]
+  ],
+  [
+   "\\$type->currency \\$tier->(supplymagic|dsupply)(?![A-Za-z0-9_])",
+   "orb_supply",
+   ["Orb of Transmutation", "Orb of Augmentation"]
+  ],
+  [
+   "\\$type->currency->leveling \\$tier->wisdom(?![A-Za-z0-9_])",
+   "scroll_low",
+   ["Scroll of Wisdom"]
+  ],
+  [
+   "\\$type->currency \\$tier->supplieslow(?![A-Za-z0-9_])",
+   "scroll_low",
+   ["Scroll of Wisdom"]
+  ]
+ ],
+ "addGround": [
+  "orb_e",
+  "orb_supply",
+  "scroll_low",
+  "leveling_currency_magic",
+  "leveling_currency_start"
+ ],
  "noColour": [
   "gear_highlight3",
   "gear_highlight4",
@@ -154,16 +183,31 @@
   ],
   "currency_e": [
    "Currency E",
-   "Orb of Transmutation",
+   "Diluted Liquid Ire",
    "Currency"
   ],
   "supply_mid": [
    "Vendor Supplies",
-   "Orb of Augmentation",
+   "Body Rune",
    "Currency"
   ],
   "supply_low": [
    "Supplies, Low",
+   "Unknown Item",
+   "Currency"
+  ],
+  "orb_e": [
+   "Orb, Tier E",
+   "Orb of Transmutation",
+   "Currency"
+  ],
+  "orb_supply": [
+   "Orb, Supplies",
+   "Orb of Augmentation",
+   "Currency"
+  ],
+  "scroll_low": [
+   "Scroll of Wisdom",
    "Scroll of Wisdom",
    "Currency"
   ],

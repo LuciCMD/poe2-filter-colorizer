@@ -52,7 +52,9 @@ Every rule in a NeverSink filter ends its comment with a style class, such as `!
 themer looks that class up in the theme and rewrites only the colour lines the rule already has:
 `SetTextColor`, `SetBorderColor`, `SetBackgroundColor`, `PlayEffect` and `MinimapIcon`. Minimap icon
 shape and size and temporary beams are kept from your file, and the `# STYLE:` comment at the top
-names the theme. It never adds, removes or reorders a condition.
+names the theme. The one line it adds is a `SetBackgroundColor` for Orbs of Transmutation and
+Augmentation and Scrolls of Wisdom (and the shards that share their rules), where a shown rule has
+no background of its own. It never adds, removes or reorders a condition.
 
 A style class a theme doesn't know, for example from a new league, is left at its original colour
 and listed in the report.
