@@ -166,6 +166,27 @@ for (const file of files) {
     if (res.added !== 1 || py !== res.text) { failed++; console.log("BAD GROUND " + JSON.stringify(g) + ": added " + res.added + (py === res.text ? "" : ", engines differ")); }
   }
 }
+// gold piles with no background gain the theme's dark plate, the rest keep their own line
+{
+  const rule = (head, extra = []) => [head, "\tStackSize >= 650", '\tBaseType == "Gold"',
+    "\tSetTextColor 255 255 255 255", "\tSetBorderColor 255 255 255 255", ...extra, ""];
+  const text = [...rule("Show # %D6 $type->gold $tier->stack2 !gold_pilelarge"),
+    ...rule("Show # %D5 $type->gold $tier->stack1lvl !gold_pilemedium"),
+    ...rule("Show # %D5 $type->gold $tier->stack2lvl !gold_pilemedium", ["#\tSetBackgroundColor 1 2 3"]),
+    ...rule("Show # %D7 $type->gold $tier->stack3 !gold_pilehuge", ["\tSetBackgroundColor 20 20 0 255"]),
+    ...rule("Hide # %D5 $type->gold $tier->stack1 !gold_pilemedium"),
+    ...rule("#Show # %D6 $type->gold $tier->stackxl1lvl !gold_pilelarge")].join("\n");
+  for (const theme of D.themes) {
+    runs++;
+    const out = convert(text, theme, { t0: false, split: false }), a = out.after;
+    const bg = a.map((l, i) => [l, i]).filter(([l]) => /^\s*#?\s*SetBackgroundColor/.test(l)).map(([, i]) => i);
+    const want = ["\tSetBackgroundColor " + theme.roles.gold_large.g, "\tSetBackgroundColor " + theme.roles.gold_medium.g];
+    const ok = out.added === 2 && bg.length === 4 && a[bg[0]] === want[0] && a[bg[1]] === want[1] &&
+      a[bg[0] - 1].trim().startsWith("SetBorderColor") && a[bg[1] - 1].trim().startsWith("SetBorderColor") &&
+      a[bg[3]] === "\tSetBackgroundColor " + theme.roles.gold_huge.g + " 255";   // the file's alpha stays
+    if (!ok) { failed++; console.log("GOLD       " + theme.name + ": added " + out.added + ", lines " + bg.map(i => a[i].trim()).join(" | ")); }
+  }
+}
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`${runs - failed} of ${runs} runs identical and clean`);
 process.exit(failed ? 1 : 0);

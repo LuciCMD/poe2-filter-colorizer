@@ -30,7 +30,9 @@ line, which is how translucent backgrounds survive. Add a fourth number only to 
 
 **A theme only recolors lines the filter already has**, with one exception: for `orb_e`,
 `orb_supply`, `scroll_low`, `leveling_currency_magic` and `leveling_currency_start` (Transmutation,
-Augmentation and Wisdom), a shown rule with no background line gets one with the theme's `g`.
+Augmentation and Wisdom) and the four `gold_` roles, a shown rule with no background line gets one
+with the theme's `g`. Keep gold plates dark and dull, so a gold pile never looks like loot worth
+stopping for.
 
 **`e` and `m` take a colour name only**, from the set the game allows:
 `Red Green Blue Brown White Yellow Cyan Grey Orange Pink Purple`.

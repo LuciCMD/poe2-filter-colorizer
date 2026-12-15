@@ -119,7 +119,11 @@
   "orb_supply",
   "scroll_low",
   "leveling_currency_magic",
-  "leveling_currency_start"
+  "leveling_currency_start",
+  "gold_huge",
+  "gold_large",
+  "gold_medium",
+  "gold_small"
  ],
  "noColour": [
   "gear_highlight3",
